@@ -121,3 +121,27 @@ html.lock,html.lock body{overflow:hidden;height:100%}
 .paper>*{opacity:0}body.go .paper>*{animation:fu 1.6s ease-out both}body.open .paper>*{opacity:1}
 .paper>:nth-child(1){animation-delay:2s!important}.paper>:nth-child(2){animation-delay:2.5s!important}.paper>:nth-child(3){animation-delay:3s!important}.paper>:nth-child(4){animation-delay:3.5s!important}.paper>:nth-child(5){animation-delay:4s!important}.paper>:nth-child(6){animation-delay:4.4s!important}.paper>:nth-child(7){animation-delay:4.8s!important}.paper>:nth-child(8){animation-delay:5.2s!important}
 @media (prefers-reduced-motion:reduce){.paper>*{opacity:1!important;animation:none!important}html{scroll-behavior:auto}.rv{opacity:1;transform:none;transition:none}}
+/* Cover page: Parents' names and spacing */
+.paper .par {
+    margin-top: 10px !important;
+    line-height: 1.4;
+    font-size: 1.08em;
+}
+
+.paper .par strong {
+    font-weight: 700;
+}
+/* Wedding-only invitation: Increase day, date and time size */
+.when .wd {
+    font-size: 1.5rem !important;
+    line-height: 1.5;
+}
+
+.when .wtm {
+    font-size: 0.85rem !important;
+    letter-spacing: 0.28em;
+}
+/* Reduce gap between wedding date and time */
+.when .wtm {
+    margin-top: 2px !important;
+}
