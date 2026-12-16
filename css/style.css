@@ -72,7 +72,6 @@ select option{color:#222}
 #intro.go .pb{transform:rotateX(-172deg);transition-delay:.45s}
 
 #intro.go #intro.go 
-.tap{position:absolute;bottom:calc(36px + env(safe-area-inset-bottom,0px));left:0;right:0;z-index:9;text-align:center;font-size:.62rem;letter-spacing:.35em;text-transform:uppercase;color:#8a6a5a;transition:opacity .6s}
 #intro.go .tap{opacity:0}
 
 .band{display:block;width:calc(100% + 52px);margin:0 -26px 24px;height:34px}.il{aspect-ratio:4/5;display:grid;place-items:center;border-radius:70px 70px 4px 4px;background:#f8f2e9;color:var(--ink)}
@@ -145,3 +144,18 @@ html.lock,html.lock body{overflow:hidden;height:100%}
 .when .wtm {
     margin-top: 2px !important;
 }
+
+/* ---- tap-to-open hint (envelope) ---- */
+.tap{position:absolute;bottom:calc(40px + env(safe-area-inset-bottom,0px));left:0;right:0;z-index:9;display:flex;justify-content:center;pointer-events:none;transition:opacity .6s}
+.tap span{display:inline-flex;align-items:center;gap:12px;font:500 .68rem 'Inter',sans-serif;letter-spacing:.34em;text-transform:uppercase;color:#5a4630;text-shadow:0 0 8px #fffaf0,0 0 18px #fffaf0,0 0 26px #fffaf0;animation:tapPulse 2.6s ease-in-out infinite}
+.tap span::before,.tap span::after{content:"";width:26px;height:1px;background:linear-gradient(90deg,#0000,#b8995a)}
+.tap span::after{transform:scaleX(-1)}
+@keyframes tapPulse{0%,100%{opacity:.78}50%{opacity:1}}
+
+/* ---- "scroll to next page" cue (ivory pages only) ---- */
+.scrollcue{display:flex;flex-direction:column;align-items:center;gap:6px;margin:34px auto 0;font:500 .62rem 'Inter',sans-serif;letter-spacing:.32em;text-indent:.32em;text-transform:uppercase;color:#a07f8a}
+.scrollcue svg{width:16px;height:10px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;animation:cueBob 2.4s ease-in-out infinite}
+@keyframes cueBob{0%,100%{transform:translateY(0);opacity:.55}50%{transform:translateY(4px);opacity:1}}
+@media (prefers-reduced-motion:reduce){.tap span,.scrollcue svg{animation:none}}
+/* hide the tap hint as soon as the envelope starts opening */
+#intro.go .tap,body.open .tap{opacity:0!important;visibility:hidden;transition:opacity .3s ease,visibility 0s .3s}
